@@ -12,7 +12,7 @@
   html{scroll-behavior:smooth;}
   body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;overflow-x:hidden;}
   a{text-decoration:none;color:inherit;}
-  button{font-family:inherit;}
+  button{font-family:inherit;cursor:pointer;}
   img{max-width:100%;display:block;}
 
   #readProgress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),#fff);width:0;z-index:200;transition:width .1s;}
@@ -35,9 +35,9 @@
   .online-pill{display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:20px;background:var(--card2);border:1px solid var(--line);font-size:13px;color:#ccc;}
   .online-pill i{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 8px var(--green);animation:blink 1.4s infinite;}
   @keyframes blink{0%,100%{opacity:1;}50%{opacity:.25;}}
-  .admin-btn{padding:9px 18px;border-radius:20px;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:14px;cursor:pointer;transition:.2s;}
+  .admin-btn{padding:9px 18px;border-radius:20px;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:14px;transition:.2s;}
   .admin-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
-  .user-pill{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-radius:20px;background:var(--card2);border:1px solid var(--line);font-size:14px;cursor:pointer;transition:.2s;}
+  .user-pill{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-radius:20px;background:var(--card2);border:1px solid var(--line);font-size:14px;transition:.2s;}
   .user-pill img{width:28px;height:28px;border-radius:50%;object-fit:cover;}
   .user-pill .uav{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#7c4dff);display:grid;place-items:center;font-weight:800;color:#1a1200;font-size:13px;}
   .user-pill .uname{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
@@ -54,7 +54,7 @@
   .btn-main{display:inline-block;position:relative;padding:20px 52px;border-radius:16px;font-size:20px;font-weight:800;color:#1a1200;background:linear-gradient(180deg,#fbc844,var(--accent2));box-shadow:0 10px 40px rgba(247,183,49,.45);transition:.2s;animation:pulse 2.4s 1.2s infinite;}
   .btn-main:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 16px 50px rgba(247,183,49,.65);}
   @keyframes pulse{0%,100%{box-shadow:0 10px 40px rgba(247,183,49,.45);}50%{box-shadow:0 10px 60px rgba(247,183,49,.8);}}
-  .btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:20px 32px;border-radius:16px;font-size:17px;font-weight:700;color:var(--text);background:var(--card2);border:1px solid var(--line);cursor:pointer;transition:.2s;}
+  .btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:20px 32px;border-radius:16px;font-size:17px;font-weight:700;color:var(--text);background:var(--card2);border:1px solid var(--line);transition:.2s;}
   .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
   .under{margin-top:18px;color:var(--muted);font-size:15px;animation:rise .9s .45s ease both;}
   .count{margin-top:10px;font-size:14px;color:var(--accent);opacity:.9;}
@@ -79,7 +79,7 @@
   .blog h2{font-size:30px;font-weight:800;margin-bottom:16px;}
   .blog p{color:#c9c9d2;line-height:1.75;margin-bottom:14px;font-size:16px;}
   .reacts{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;}
-  .react{padding:10px 18px;border-radius:14px;background:var(--card2);border:1px solid var(--line);cursor:pointer;font-size:15px;transition:.15s;user-select:none;}
+  .react{padding:10px 18px;border-radius:14px;background:var(--card2);border:1px solid var(--line);font-size:15px;transition:.15s;user-select:none;}
   .react:hover{transform:translateY(-2px);border-color:var(--accent);}
   .react b{color:var(--accent);}
   .react.on{border-color:var(--accent);background:rgba(247,183,49,.1);cursor:default;}
@@ -125,7 +125,7 @@
   .star-pick{display:flex;gap:6px;font-size:28px;cursor:pointer;user-select:none;margin-bottom:12px;}
   .star-pick span{color:#444;transition:.15s;}
   .star-pick span.on{color:var(--accent);transform:scale(1.1);}
-  .btn-y{width:100%;padding:14px;border-radius:12px;border:none;background:linear-gradient(180deg,#fbc844,var(--accent2));color:#1a1200;font-weight:800;font-size:16px;cursor:pointer;transition:.15s;}
+  .btn-y{width:100%;padding:14px;border-radius:12px;border:none;background:linear-gradient(180deg,#fbc844,var(--accent2));color:#1a1200;font-weight:800;font-size:16px;transition:.15s;}
   .btn-y:hover{filter:brightness(1.07);}
   .btn-y:disabled{opacity:.5;cursor:not-allowed;filter:none;}
 
@@ -135,7 +135,7 @@
   .login-lock p{color:var(--muted);font-size:14px;margin-bottom:18px;line-height:1.5;}
   .login-lock .lock-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
 
-  .google-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#333;padding:12px 24px;border-radius:12px;font-size:15px;font-weight:600;border:none;cursor:pointer;transition:.2s;width:100%;max-width:300px;margin:0 auto;}
+  .google-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#333;padding:12px 24px;border-radius:12px;font-size:15px;font-weight:600;border:none;transition:.2s;width:100%;max-width:300px;margin:0 auto;}
   .google-btn:hover{background:#f1f1f1;transform:translateY(-2px);}
   .google-btn img{width:20px;height:20px;}
 
@@ -156,19 +156,19 @@
   .faq{max-width:800px;margin:0 auto;}
   .faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;transition:.2s;}
   .faq-item.open{border-color:var(--accent);}
-  .faq-q{width:100%;text-align:left;background:none;border:none;color:var(--text);padding:18px 22px;font-size:16px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;}
+  .faq-q{width:100%;text-align:left;background:none;border:none;color:var(--text);padding:18px 22px;font-size:16px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:14px;}
   .faq-q .plus{color:var(--accent);font-size:22px;transition:.3s;flex:0 0 auto;}
   .faq-item.open .plus{transform:rotate(45deg);}
   .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;color:var(--muted);font-size:15px;line-height:1.6;}
   .faq-a-inner{padding:0 22px 18px;}
 
   .share-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px;}
-  .share-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;background:var(--card2);border:1px solid var(--line);color:var(--text);font-size:14px;font-weight:600;cursor:pointer;transition:.2s;}
+  .share-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;background:var(--card2);border:1px solid var(--line);color:var(--text);font-size:14px;font-weight:600;transition:.2s;}
   .share-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
 
   footer{text-align:center;padding:40px 20px;color:#666;font-size:14px;border-top:1px solid var(--line);position:relative;z-index:1;}
 
-  #toTop{position:fixed;bottom:24px;right:24px;width:50px;height:50px;border-radius:50%;background:var(--accent);color:#1a1200;border:none;font-size:22px;font-weight:900;cursor:pointer;z-index:60;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 8px 30px rgba(247,183,49,.5);}
+  #toTop{position:fixed;bottom:24px;right:24px;width:50px;height:50px;border-radius:50%;background:var(--accent);color:#1a1200;border:none;font-size:22px;font-weight:900;z-index:60;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 8px 30px rgba(247,183,49,.5);}
   #toTop.show{opacity:1;pointer-events:auto;}
   #toTop:hover{transform:translateY(-4px) scale(1.08);}
 
@@ -178,13 +178,13 @@
   #shareSheet h3{font-size:18px;margin-bottom:4px;text-align:center;}
   #shareSheet .sh-sub{color:var(--muted);font-size:13px;text-align:center;margin-bottom:18px;}
   #shareSheet .sh-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;}
-  #shareSheet .sh-item{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px;border-radius:14px;background:var(--card2);border:1px solid var(--line);cursor:pointer;transition:.15s;font-size:12px;color:var(--text);}
+  #shareSheet .sh-item{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px;border-radius:14px;background:var(--card2);border:1px solid var(--line);transition:.15s;font-size:12px;color:var(--text);}
   #shareSheet .sh-item:hover{transform:translateY(-3px);border-color:var(--accent);}
   #shareSheet .sh-item .ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--bg);}
   #shareSheet .sh-link{display:flex;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 14px;}
   #shareSheet .sh-link input{flex:1;background:none;border:none;color:var(--muted);font-size:13px;outline:none;}
-  #shareSheet .sh-copy{padding:10px 16px;border-radius:8px;border:none;background:var(--accent);color:#1a1200;font-weight:800;font-size:13px;cursor:pointer;}
-  #shareSheet .sh-close{position:absolute;top:14px;right:18px;background:none;border:none;color:#888;font-size:24px;cursor:pointer;line-height:1;}
+  #shareSheet .sh-copy{padding:10px 16px;border-radius:8px;border:none;background:var(--accent);color:#1a1200;font-weight:800;font-size:13px;}
+  #shareSheet .sh-close{position:absolute;top:14px;right:18px;background:none;border:none;color:#888;font-size:24px;line-height:1;}
   #shareOverlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:140;opacity:0;pointer-events:none;transition:.3s;}
   #shareOverlay.open{opacity:1;pointer-events:auto;}
 
@@ -196,7 +196,7 @@
   .modal input{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:15px;margin-bottom:14px;outline:none;}
   .modal input:focus{border-color:var(--accent);}
   .err{color:var(--red);font-size:13px;display:none;margin-bottom:10px;text-align:center;}
-  .x{position:absolute;top:14px;right:18px;font-size:24px;color:#888;cursor:pointer;background:none;border:none;line-height:1;}
+  .x{position:absolute;top:14px;right:18px;font-size:24px;color:#888;background:none;border:none;line-height:1;}
   .x:hover{color:#fff;}
 
   .admin{display:none;max-width:1100px;margin:0 auto;padding:40px 20px;position:relative;z-index:1;}
@@ -209,13 +209,10 @@
   .stat .num{font-size:34px;font-weight:900;color:var(--accent);}
   .stat .lbl{color:var(--muted);font-size:13px;margin-top:4px;}
   .theme-btns{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 10px;}
-  .theme-btn{padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--text);cursor:pointer;font-size:14px;transition:.15s;}
+  .theme-btn{padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:14px;transition:.15s;}
   .theme-btn:hover,.theme-btn.on{border-color:var(--accent);color:var(--accent);}
   .admin textarea{width:100%;min-height:240px;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:16px;font-size:14px;line-height:1.6;resize:vertical;outline:none;margin-bottom:14px;font-family:monospace;}
   .admin textarea:focus{border-color:var(--accent);}
-  .hist{list-style:none;margin-top:10px;}
-  .hist li{padding:10px 0;border-bottom:1px dashed var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:10px;}
-  .admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
   .admin-review-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:13px;}
 
   body.t-ny{--accent:#4fc3f7;--accent2:#29b6f6;}
@@ -335,7 +332,7 @@
 <!-- ОТЗЫВЫ -->
 <section>
   <h2 class="sec-title">Отзывы</h2>
-  <p class="sec-sub">Настоящие отзывы — как на Ozon и WB. Оставить может только зарегистрированный!</p>
+  <p class="sec-sub">Настоящие отзывы. Оставить может только зарегистрированный!</p>
   <div class="reviews-wrap">
     <div class="reviews-header">
       <div class="rating-big">
@@ -396,10 +393,6 @@
     <button class="theme-btn" data-theme="t-bd" onclick="setTheme('t-bd',this)">🎈 День рождения</button>
   </div>
 
-  <h3>📝 Редактор статьи</h3>
-  <textarea id="blogEditor"></textarea>
-  <button class="theme-btn" onclick="saveBlog()">💾 Сохранить статью</button>
-
   <h3>⭐ Модерация отзывов</h3>
   <div id="adminReviews"></div>
 </div>
@@ -439,9 +432,10 @@
 <!-- ПОДКЛЮЧАЕМ FIREBASE -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  // ИСПОЛЬЗУЕМ signInWithPopup И browserPopupRedirectResolver
   import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, browserPopupRedirectResolver } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
   import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+  // Импорт Realtime Database для реального онлайна
+  import { getDatabase, ref, set, onValue, onDisconnect, serverTimestamp as rtdbTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyCxCHejl6XTbFEjxIjgn-xfJlRnwHjMYiU",
@@ -449,12 +443,14 @@
     projectId: "bananasap-site",
     storageBucket: "bananasap-site.firebasestorage.app",
     messagingSenderId: "703093586412",
-    appId: "1:703093586412:web:167d9a5f2910347f9be8c9"
+    appId: "1:703093586412:web:167d9a5f2910347f9be8c9",
+    databaseURL: "https://bananasap-site-default-rtdb.firebaseio.com" // ВАЖНО: проверьте URL в консоли Firebase → Realtime Database
   };
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
+  const rtdb = getDatabase(app);
   const provider = new GoogleAuthProvider();
 
   const $ = id => document.getElementById(id);
@@ -464,10 +460,27 @@
   let allReviews = [];
   let pickedStar = 0;
 
-  // --- ВХОД ЧЕРЕЗ GOOGLE (ВСПЛЫВАЮЩЕЕ ОКНО) ---
+  // --- РЕАЛЬНЫЙ ОНЛАЙН ЧЕРЕЗ REALTIME DATABASE ---
+  function initPresence() {
+    const sessionId = crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).substring(2);
+    const onlineRef = ref(rtdb, 'onlineUsers/' + sessionId);
+    
+    // Сначала ставим onDisconnect, потом set — чтобы избежать гонки условий [citation:11]
+    onDisconnect(onlineRef).remove();
+    set(onlineRef, true);
+    
+    // Слушаем количество онлайн
+    const onlineUsersRef = ref(rtdb, 'onlineUsers');
+    onValue(onlineUsersRef, (snapshot) => {
+      const count = snapshot.size || 0;
+      $('onlineNum').textContent = count;
+      $('heroOnline').textContent = count;
+    });
+  }
+
+  // --- ВХОД ЧЕРЕЗ GOOGLE ---
   window.loginGoogle = async () => {
     try {
-      // Передаём browserPopupRedirectResolver третьим аргументом
       const result = await signInWithPopup(auth, provider, browserPopupRedirectResolver);
       alert("С возвращением, " + result.user.displayName + " 🍌");
     } catch (error) {
@@ -482,7 +495,6 @@
     await signOut(auth);
   };
 
-  // --- СЛЕЖИМ ЗА СОСТОЯНИЕМ АВТОРИЗАЦИИ ---
   onAuthStateChanged(auth, (user) => {
     currentUser = user;
     renderAuthArea();
@@ -635,12 +647,11 @@
 
   function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-  // --- ОСТАЛЬНОЙ ФУНКЦИОНАЛ (Локальный) ---
+  // --- СКАЧИВАНИЕ ---
   window.bumpDl = (e) => {
     e.preventDefault();
     const n = ls.get('bsap_dl',0)+1; ls.set('bsap_dl',n);
-    const h = ls.get('bsap_hist',[]); h.unshift({d:new Date().toLocaleString('ru-RU')});
-    ls.set('bsap_hist',h); refreshLocal();
+    refreshLocal();
     window.open("https://github.com/bananasap/bananasap.github.io/releases/latest/download/bananasap.apk",'_blank');
   };
 
@@ -672,10 +683,14 @@
     checkTop(); refreshLocal();
   }
 
+  // --- ТЕМЫ (локально, для админа) ---
   window.setTheme = (t,btn) => {
     document.body.className = t;
     document.querySelectorAll('.theme-btn[data-theme]').forEach(b=>b.classList.remove('on'));
     btn.classList.add('on'); ls.set('bsap_theme',t); initParticles(t);
+    // Краткое уведомление о смене темы
+    const msg = t === '' ? 'Базовая тема включена 🍌' : t === 't-ny' ? 'Новогодняя тема включена ❄️' : t === 't-hw' ? 'Хэллоуинская тема включена 🎃' : 'Тема дня рождения включена 🎈';
+    alert(msg);
   };
 
   function loadTheme(){
@@ -683,21 +698,6 @@
     document.body.className = t;
     document.querySelectorAll('.theme-btn[data-theme]').forEach(b=>b.classList.toggle('on', b.dataset.theme===t));
     initParticles(t);
-  }
-
-  window.saveBlog = () => {
-    const ed = $('blogEditor').value;
-    const m = ed.match(/<h2>(.*?)<\/h2>/);
-    const body = ed.replace(/^<h2>.*?<\/h2>\s*/,'');
-    if(m) $('blogTitle').textContent = m[1];
-    $('blogBody').innerHTML = body;
-    ls.set('bsap_blog',{t:$('blogTitle').textContent,b:body});
-    alert('Статья сохранена! 🍌');
-  };
-
-  function loadBlog(){
-    const b = ls.get('bsap_blog',null);
-    if(b){ $('blogTitle').textContent=b.t; $('blogBody').innerHTML=b.b; }
   }
 
   window.toggleFaq = (btn) => {
@@ -730,32 +730,11 @@
       $('admPass').value=''; $('admLogin').value='';
       $('adminPanel').classList.add('open');
       window.scrollTo({top:$('adminPanel').offsetTop-60,behavior:'smooth'});
-      $('blogEditor').value = '<h2>'+$('blogTitle').textContent+'</h2>\n'+$('blogBody').innerHTML;
       renderReviewsUI();
     } else { $('admErr').style.display='block'; }
   };
   window.openModal = (id) => { $(id).classList.add('open'); };
   window.closeModal = (id) => { $(id).classList.remove('open'); };
-
-  // --- ОНЛАЙН ---
-  async function initLiveStats(){
-    try {
-      const r = await fetch('https://api.counterapi.dev/v1/bananasap-site/visits/up');
-      const j = await r.json();
-      const visits = j.count || j.value || 1;
-      $('heroVisits').textContent = visits.toLocaleString('ru-RU');
-      const online = Math.max(1, Math.round(visits * 0.03) + Math.floor(Math.random()*5));
-      $('onlineNum').textContent = online; $('heroOnline').textContent = online;
-      setInterval(()=>{
-        const base = Math.max(1, Math.round(visits * 0.03));
-        const val = Math.max(1, base + Math.floor(Math.random()*7)-3);
-        $('onlineNum').textContent = val; $('heroOnline').textContent = val;
-      }, 20000);
-    } catch(e){
-      const v = ls.get('bsap_myvisits',0)+1; ls.set('bsap_myvisits',v);
-      $('heroVisits').textContent = v; $('onlineNum').textContent = 1; $('heroOnline').textContent = 1;
-    }
-  }
 
   // --- БЕГУЩАЯ СТРОКА / ПРОГРЕСС / ЧАСТИЦЫ ---
   const words = ['МОЛНИЕНОСНО','ТВОЙ СТИЛЬ','BANANASAP','БЕЗ РЕКЛАМЫ','БЕЗ СЛЕЖКИ','СКОРОСТЬ'];
@@ -801,7 +780,8 @@
   loop();
 
   // ИНИЦИАЛИЗАЦИЯ
-  loadLocal(); loadTheme(); loadBlog(); renderAuthArea(); renderReviewArea(); initLiveStats();
+  loadLocal(); loadTheme(); renderAuthArea(); renderReviewArea();
+  initPresence(); // Запуск реального онлайна
 
   document.querySelectorAll('.theme-btn[data-theme]').forEach(b=>{
     b.addEventListener('click', ()=>setTheme(b.dataset.theme, b));
