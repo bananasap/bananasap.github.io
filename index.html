@@ -352,14 +352,9 @@
       </div>
     </div>
 
-    <!-- Здесь будет либо форма, либо плашка "Войдите" -->
-    <div id="reviewArea">
-      <!-- Загружается через JS -->
-    </div>
+    <div id="reviewArea"></div>
 
-    <div class="review-list" id="reviewList">
-      <!-- Отзывы из базы данных -->
-    </div>
+    <div class="review-list" id="reviewList"></div>
   </div>
 </section>
 
@@ -444,7 +439,8 @@
 <!-- ПОДКЛЮЧАЕМ FIREBASE -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  // ДОБАВЛЕН browserPopupRedirectResolver
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, browserPopupRedirectResolver } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
   import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -471,7 +467,8 @@
   // --- ВХОД ЧЕРЕЗ GOOGLE ---
   window.loginGoogle = async () => {
     try {
-      await signInWithPopup(auth, provider);
+      // ИСПОЛЬЗУЕМ browserPopupRedirectResolver
+      await signInWithPopup(auth, provider, browserPopupRedirectResolver);
     } catch (error) {
       alert("Ошибка входа: " + error.message);
     }
@@ -487,7 +484,7 @@
     currentUser = user;
     renderAuthArea();
     renderReviewArea();
-    renderReviewsUI(); // перерисовываем, чтобы бейдж "твой" появился
+    renderReviewsUI();
   });
 
   function renderAuthArea(){
@@ -803,13 +800,11 @@
   // ИНИЦИАЛИЗАЦИЯ
   loadLocal(); loadTheme(); loadBlog(); renderAuthArea(); renderReviewArea(); initLiveStats();
 
-  // Инициализация темы при клике на кнопки (так как они теперь локальные)
   document.querySelectorAll('.theme-btn[data-theme]').forEach(b=>{
     b.addEventListener('click', ()=>setTheme(b.dataset.theme, b));
   });
-  document.querySelector('.admin .theme-btn').addEventListener('click', closeAdmin); // Кнопка "Выйти на сайт"
+  document.querySelector('.admin .theme-btn').addEventListener('click', closeAdmin);
 
 </script>
 </body>
 </html>
- 
