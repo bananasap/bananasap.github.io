@@ -439,8 +439,8 @@
 <!-- ПОДКЛЮЧАЕМ FIREBASE -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  // ИСПОЛЬЗУЕМ signInWithRedirect И getRedirectResult
-  import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  // ИСПОЛЬЗУЕМ signInWithPopup ВМЕСТО signInWithRedirect
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
   import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -464,23 +464,19 @@
   let allReviews = [];
   let pickedStar = 0;
 
-  // --- ВХОД ЧЕРЕЗ GOOGLE (ПЕРЕНАПРАВЛЕНИЕ) ---
+  // --- ВХОД ЧЕРЕЗ GOOGLE (ВСПЛЫВАЮЩЕЕ ОКНО) ---
   window.loginGoogle = async () => {
     try {
-      await signInWithRedirect(auth, provider);
+      const result = await signInWithPopup(auth, provider);
+      // Опционально: можно показать приветствие
+      alert("С возвращением, " + result.user.displayName + " 🍌");
     } catch (error) {
-      alert("Ошибка входа: " + error.message);
+      // Если пользователь закрыл окно, не показываем ошибку
+      if (error.code !== 'auth/popup-closed-by-user' && error.code !== 'auth/cancelled-popup-request') {
+        alert("Ошибка входа: " + error.message);
+      }
     }
   };
-
-  // Проверяем, вернулся ли пользователь после перенаправления
-  getRedirectResult(auth).then((result) => {
-    if (result) {
-      alert("С возвращением, " + result.user.displayName + " 🍌");
-    }
-  }).catch((error) => {
-    console.error(error);
-  });
 
   window.logout = async () => {
     if(!confirm('Выйти из аккаунта?')) return;
