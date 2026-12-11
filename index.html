@@ -439,8 +439,8 @@
 <!-- ПОДКЛЮЧАЕМ FIREBASE -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  // ДОБАВЛЕН browserPopupRedirectResolver
-  import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, browserPopupRedirectResolver } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  // ИСПОЛЬЗУЕМ signInWithRedirect И getRedirectResult
+  import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
   import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -464,15 +464,23 @@
   let allReviews = [];
   let pickedStar = 0;
 
-  // --- ВХОД ЧЕРЕЗ GOOGLE ---
+  // --- ВХОД ЧЕРЕЗ GOOGLE (ПЕРЕНАПРАВЛЕНИЕ) ---
   window.loginGoogle = async () => {
     try {
-      // ИСПОЛЬЗУЕМ browserPopupRedirectResolver
-      await signInWithPopup(auth, provider, browserPopupRedirectResolver);
+      await signInWithRedirect(auth, provider);
     } catch (error) {
       alert("Ошибка входа: " + error.message);
     }
   };
+
+  // Проверяем, вернулся ли пользователь после перенаправления
+  getRedirectResult(auth).then((result) => {
+    if (result) {
+      alert("С возвращением, " + result.user.displayName + " 🍌");
+    }
+  }).catch((error) => {
+    console.error(error);
+  });
 
   window.logout = async () => {
     if(!confirm('Выйти из аккаунта?')) return;
