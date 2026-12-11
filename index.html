@@ -439,8 +439,8 @@
 <!-- ПОДКЛЮЧАЕМ FIREBASE -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  // ИСПОЛЬЗУЕМ signInWithPopup ВМЕСТО signInWithRedirect
-  import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  // ИСПОЛЬЗУЕМ signInWithPopup И browserPopupRedirectResolver
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, browserPopupRedirectResolver } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
   import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -467,11 +467,10 @@
   // --- ВХОД ЧЕРЕЗ GOOGLE (ВСПЛЫВАЮЩЕЕ ОКНО) ---
   window.loginGoogle = async () => {
     try {
-      const result = await signInWithPopup(auth, provider);
-      // Опционально: можно показать приветствие
+      // Передаём browserPopupRedirectResolver третьим аргументом
+      const result = await signInWithPopup(auth, provider, browserPopupRedirectResolver);
       alert("С возвращением, " + result.user.displayName + " 🍌");
     } catch (error) {
-      // Если пользователь закрыл окно, не показываем ошибку
       if (error.code !== 'auth/popup-closed-by-user' && error.code !== 'auth/cancelled-popup-request') {
         alert("Ошибка входа: " + error.message);
       }
