@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Bananasap — Демо</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    
+    :root { 
+      --bg: #08080c; --surface: rgba(255, 255, 255, 0.035); --border: rgba(255, 255, 255, 0.09); 
+      --text: #f2f2f7; --text-dim: #8a8a9a; 
+      --accent: #fbbf24; --accent-dark: #f59e0b; --glow: rgba(251, 191, 36, 0.25);
+      --red: #f87171; --green: #10b981;
+    }
+
+    body.theme-newyear { --bg: #050b14; --accent: #60a5fa; --accent-dark: #3b82f6; --glow: rgba(96, 165, 250, 0.25); background: radial-gradient(ellipse at top, rgba(96, 165, 250, 0.15), transparent 60%), #050b14 !important; }
+    body.theme-halloween { --bg: #0a0400; --accent: #f97316; --accent-dark: #ea580c; --glow: rgba(249, 115, 22, 0.25); background: radial-gradient(ellipse at top, rgba(249, 115, 22, 0.15), transparent 60%), #0a0400 !important; }
+    body.theme-birthday { --bg: #140512; --accent: #ec4899; --accent-dark: #db2777; --glow: rgba(236, 72, 153, 0.25); background: radial-gradient(ellipse at top, rgba(236, 72, 153, 0.15), transparent 60%), #140512 !important; }
+
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; min-height: 100vh; -webkit-font-smoothing: antialiased; overflow-x: hidden; user-select: none; transition: background 0.8s ease; }
+    
+    .particles { position: fixed; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+    .particle { position: absolute; font-size: 24px; opacity: 0.6; animation: float-snow 8s infinite linear; }
+    @keyframes float-snow { 0% { transform: translateY(-100px) rotate(0deg); opacity: 0; } 10% { opacity: 0.8; } 90% { opacity: 0.8; } 100% { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
+    @keyframes float-up { 0% { transform: translateY(100vh) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-100px) rotate(20deg); opacity: 0; } }
+
+    header { display: flex; justify-content: space-between; align-items: center; padding: 24px 48px; z-index: 10; position: relative; }
+    .logo { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 12px; text-decoration: none; color: white; cursor: pointer; outline: none; position: relative; -webkit-touch-callout: none; }
+    .logo-mark { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent-dark)); display: grid; place-items: center; font-size: 18px; box-shadow: 0 0 24px var(--glow); transition: 0.5s; position: relative; }
+    .logo-accessory { position: absolute; font-size: 20px; top: -14px; right: -8px; transform: rotate(15deg); filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); animation: bounce 2s infinite; }
+    @keyframes bounce { 0%, 100% { transform: translateY(0) rotate(15deg); } 50% { transform: translateY(-3px) rotate(20deg); } }
+
+    #userBox { display: flex; gap: 12px; align-items: center; }
+    .user-badge { color: var(--accent); font-weight: 600; padding: 6px 14px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--accent); border-radius: 100px; font-size: 13px; }
+    
+    .hero { text-align: center; padding: 100px 24px 60px; position: relative; z-index: 1; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 100px; font-size: 13px; color: var(--text-dim); margin-bottom: 28px; backdrop-filter: blur(12px); }
+    .hero-badge span.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .hero h1 { font-size: clamp(42px, 7vw, 80px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.05; margin-bottom: 24px; background: linear-gradient(180deg, #ffffff 0%, #b0b0c0 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero h1 .accent { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: clamp(17px, 2vw, 21px); color: var(--text-dim); margin-bottom: 48px; max-width: 560px; margin-left: auto; margin-right: auto; }
+    
+    .btn-download { padding: 22px 56px; font-size: 18px; font-weight: 700; font-family: inherit; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%); color: #1a1200; border: none; border-radius: 16px; cursor: pointer; transition: 0.25s; box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.3), 0 8px 32px var(--glow); display: inline-flex; align-items: center; gap: 12px; outline: none; position: relative; overflow: hidden; }
+    .btn-download::after { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); transform: skewX(-20deg); transition: 0.5s; }
+    .btn-download:hover::after { left: 150%; }
+    .btn-download:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--accent), 0 12px 48px var(--glow); }
+    .hint { margin-top: 20px; color: #5a5a6a; font-size: 13px; }
+
+    .marquee-wrapper { width: 100%; overflow: hidden; background: rgba(255,255,255,0.02); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 16px 0; margin: 40px 0 60px; display: flex; z-index: 1; position: relative; }
+    .marquee-content { display: flex; white-space: nowrap; animation: scroll 20s linear infinite; font-size: 14px; font-weight: 700; letter-spacing: 2px; color: #5a5a6a; text-transform: uppercase; }
+    .marquee-content span { margin: 0 20px; }
+    .marquee-content span.highlight { color: var(--accent); }
+    @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding: 0 48px 100px; max-width: 1120px; margin: 0 auto; perspective: 1000px; position: relative; z-index: 1; }
+    .feature { background: var(--surface); border: 1px solid var(--border); padding: 32px; border-radius: 20px; backdrop-filter: blur(12px); position: relative; overflow: hidden; transition: transform 0.1s ease-out, border-color 0.3s, background 0.3s; transform-style: preserve-3d; cursor: pointer; }
+    .feature:hover { border-color: var(--accent); background: rgba(255, 255, 255, 0.05); }
+    .feature:active { transform: scale(0.95) !important; }
+    .feature .emoji { font-size: 32px; margin-bottom: 16px; display: block; transition: 0.3s; transform: translateZ(30px); }
+    .feature:hover .emoji { transform: scale(1.2) rotate(10deg) translateZ(30px); }
+    .feature h3, .feature p { transform: translateZ(20px); }
+    .feature h3 { margin-bottom: 8px; font-size: 19px; font-weight: 700; }
+    .feature p { color: var(--text-dim); font-size: 15px; }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.5, 0, 0.2, 1); }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(8px); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
+    .modal.active { display: flex; }
+    .modal-content { background: #111118; border: 1px solid rgba(255, 255, 255, 0.1); padding: 40px; border-radius: 24px; width: 100%; max-width: 440px; position: relative; animation: pop 0.3s; overflow: hidden; }
+    @keyframes pop { from { transform: scale(0.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .close { position: absolute; top: 16px; right: 16px; background: rgba(255, 255, 255, 0.05); border: none; color: #888; font-size: 22px; cursor: pointer; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; outline: none; z-index: 10;}
+    .modal-content h2 { margin-bottom: 8px; font-size: 26px; display: flex; align-items: center; gap: 10px;}
+    .modal-sub { color: var(--text-dim); margin-bottom: 28px; font-size: 14px; }
+    .modal-content input { width: 100%; padding: 15px 18px; margin-bottom: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; color: #fff; font-size: 15px; font-family: inherit; outline: none; transition: 0.3s; }
+    .modal-content input:focus { border-color: var(--accent); }
+    .btn-primary { width: 100%; padding: 15px; background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 8px; outline: none; transition: 0.2s;}
+
+    .lock-icon { font-size: 24px; transition: transform 0.3s; display: inline-block; cursor: grab; }
+    .lock-icon.unlocked { transform: rotate(20deg) scale(1.1); cursor: default; color: var(--green); }
+    .secret-invisible-zone { height: 40px; width: 100%; margin-top: 10px; cursor: pointer; }
+
+    .feature-modal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(12px); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
+    .feature-modal.active { display: flex; }
+    .feature-modal-content { background: #111118; border: 1px solid var(--border); padding: 40px; border-radius: 32px; width: 100%; max-width: 500px; position: relative; animation: pop 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+    .feature-modal-close { position: absolute; top: 20px; right: 20px; background: rgba(255, 255, 255, 0.05); border: none; color: #888; font-size: 20px; cursor: pointer; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; outline: none; }
+    .feature-modal-close:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+    .feature-modal-icon { font-size: 64px; margin-bottom: 20px; display: block; animation: bounceIn 0.6s; }
+    @keyframes bounceIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    .feature-modal-title { font-size: 28px; font-weight: 800; margin-bottom: 16px; color: var(--accent); }
+    .feature-modal-text { font-size: 16px; color: var(--text-dim); line-height: 1.7; margin-bottom: 24px; }
+    .feature-modal-btn { width: 100%; padding: 16px; background: rgba(255,255,255,0.1); color: #fff; border: none; border-radius: 16px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .feature-modal-btn:hover { background: rgba(255,255,255,0.2); }
+
+    .admin-page { display: none; padding: 40px; max-width: 1000px; margin: 0 auto; min-height: 100vh; position: relative; z-index: 2; }
+    .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); padding: 24px; border-radius: 16px; text-align: center; }
+    .stat-card h3 { font-size: 32px; color: var(--accent); margin-bottom: 4px; transition: 0.3s; }
+    .upload-box { background: var(--surface); border: 1px dashed var(--border); padding: 40px; border-radius: 20px; text-align: center; margin-bottom: 30px; }
+    .btn-upload { padding: 12px 24px; background: var(--text); color: var(--bg); border: none; border-radius: 10px; font-weight: 700; cursor: pointer; margin-top: 10px; transition: 0.2s; outline: none;}
+    .btn-upload:hover { background: var(--accent); color: #fff;}
+    .table { width: 100%; border-collapse: collapse; }
+    .table th, .table td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .table th { color: var(--text-dim); font-weight: 600; }
+
+    .theme-picker { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 15px; }
+    .theme-btn { padding: 12px 20px; border-radius: 12px; border: 2px solid transparent; cursor: pointer; font-weight: 600; transition: 0.2s; background: #222; color: #fff; display: flex; align-items: center; gap: 8px; }
+    .theme-btn:hover { transform: scale(1.05); }
+    .theme-btn.active { border-color: #fff; box-shadow: 0 0 15px rgba(255,255,255,0.3); }
+    .theme-btn[data-theme="default"] { background: #fbbf24; color: #000; }
+    .theme-btn[data-theme="newyear"] { background: #3b82f6; color: #fff; }
+    .theme-btn[data-theme="halloween"] { background: #f97316; color: #000; }
+    .theme-btn[data-theme="birthday"] { background: #ec4899; color: #fff; }
+
+    @media (max-width: 640px) {
+      header { padding: 20px 24px; }
+      .hero { padding: 80px 20px 40px; }
+      .features { padding: 0 20px 60px; }
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="theme-default">
+  
+  <div class="particles" id="particles-container"></div>
+
+  <div id="view-home">
+    <header>
+      <a href="#" class="logo" id="secretLogo">
+        <div class="logo-mark" id="logoIcon">
+          🍌
+          <div class="logo-accessory" id="logoAccessory" style="display:none;"></div>
+        </div>
+        <span id="logoText">Bananasap</span>
+      </a>
+      <div id="userBox"></div>
+    </header>
+    
+    <section class="hero">
+      <div class="hero-badge"><span class="dot"></span> <span id="badgeText">Последняя версия доступна</span></div>
+      <h1 id="mainTitle">Общайся <span class="accent">свободно</span><br>с Bananasap</h1>
+      <p id="mainSubtitle">Быстрый, безопасный и по-настоящему бесплатный мессенджер. Без рекламы, без слежки.</p>
+      <button class="btn-download" onclick="handleDownload()"><span class="icon">⬇</span> Скачать Bananasap</button>
+      <p class="hint">Введи email — и сразу начнётся скачивание</p>
+    </section>
+
+    <div class="marquee-wrapper">
+      <div class="marquee-content" id="marqueeText"></div>
+    </div>
+
+    <section class="features">
+      <div class="feature reveal tilt-card" onclick="openFeatureModal('feat1', event)">
+        <span class="emoji" id="feat1Icon">🔒</span><h3 id="feat1Title">Сквозное шифрование</h3><p>Твои сообщения видишь только ты и собеседник.</p>
+      </div>
+      <div class="feature reveal tilt-card" style="transition-delay: 0.1s;" onclick="openFeatureModal('feat2', event)">
+        <span class="emoji" id="feat2Icon">⚡</span><h3 id="feat2Title">Молниеносно</h3><p>Сообщения доставляются мгновенно даже на слабом интернете.</p>
+      </div>
+      <div class="feature reveal tilt-card" style="transition-delay: 0.2s;" onclick="openFeatureModal('feat3', event)">
+        <span class="emoji" id="feat3Icon">🎨</span><h3 id="feat3Title">Твой стиль</h3><p>Темы, стикеры, звуки — настрой всё под себя.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="feature-modal" id="featureModal">
+    <div class="feature-modal-content">
+      <button class="feature-modal-close" onclick="closeFeatureModal()">×</button>
+      <span class="feature-modal-icon" id="fmIcon">🔒</span>
+      <h2 class="feature-modal-title" id="fmTitle">Заголовок</h2>
+      <p class="feature-modal-text" id="fmText">Текст описания.</p>
+      <button class="feature-modal-btn" onclick="closeFeatureModal()">Понятно</button>
+    </div>
+  </div>
+
+  <div id="view-admin" class="admin-page">
+    <div class="admin-header">
+      <h1>📊 Админ-панель</h1>
+      <button class="btn-download" style="padding: 10px 20px; font-size: 14px;" onclick="switchView('home')">Выйти на сайт</button>
+    </div>
+    
+    <div class="stats">
+      <div class="stat-card"><h3 id="adminTotalDownloads">0</h3><p>Всего скачиваний</p></div>
+      <div class="stat-card"><h3 id="adminCurrentFile" style="font-size: 18px; padding-top: 10px;">Не загружен</h3><p>Текущий файл</p></div>
+    </div>
+
+    <div class="upload-box" style="text-align: left;">
+      <h3>Оформление сайта (Темы)</h3>
+      <p style="color: var(--text-dim); font-size: 14px; margin: 10px 0;">Выбери праздник, и сайт моментально перекрасится у всех пользователей.</p>
+      <div class="theme-picker">
+        <button class="theme-btn" data-theme="default" onclick="setTheme('default')">🍌 Базовая</button>
+        <button class="theme-btn" data-theme="newyear" onclick="setTheme('newyear')">❄️ Новый год</button>
+        <button class="theme-btn" data-theme="halloween" onclick="setTheme('halloween')">🎃 Хэллоуин</button>
+        <button class="theme-btn" data-theme="birthday" onclick="setTheme('birthday')">🎈 День рождения Bananasap</button>
+      </div>
+    </div>
+
+    <div class="upload-box">
+      <h3>Загрузка новой версии</h3>
+      <p style="color: var(--text-dim); font-size: 14px; margin: 10px 0;">При загрузке нового файла старый автоматически удалится.</p>
+      <input type="file" id="fileInput" style="display: none;" onchange="fakeUpload(this)">
+      <button class="btn-upload" onclick="document.getElementById('fileInput').click()">Выбрать файл</button>
+    </div>
+
+    <h3 style="margin-bottom: 20px;">История скачиваний</h3>
+    <table class="table">
+      <thead><tr><th>Email пользователя</th><th>Дата и время</th></tr></thead>
+      <tbody id="adminDownloadsTable"></tbody>
+    </table>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <button class="close" onclick="closeModal()">×</button>
+      <h2>Вход</h2>
+      <p class="modal-sub">Введи email, чтобы скачать Bananasap</p>
+      <form id="authForm" onsubmit="handleAuth(event)">
+        <input type="email" id="email" placeholder="Email" required>
+        <button type="submit" class="btn-primary">Скачать файл</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА АДМИНКИ -->
+  <div class="modal" id="adminModal">
+    <div class="modal-content">
+      <button class="close" onclick="closeAdminModal()">×</button>
+      
+      <div id="fakePassStep">
+        <h2 id="adminTitle">
+          <span class="lock-icon" id="secretLock">🔐</span> 
+          Секретный вход
+        </h2>
+        <p class="modal-sub" id="adminSubtitle">Введи пароль администратора</p>
+        
+        <div class="secret-invisible-zone" id="secretZone" onclick="tapInvisible()"></div>
+
+        <form onsubmit="checkFakePass(event)">
+          <input type="password" id="fakePassInput" placeholder="Пароль" required>
+          <div id="errorMsg" style="color: var(--red); font-size: 14px; margin-top: 10px; display: none; text-align: center;">Неверный пароль</div>
+          <button type="submit" class="btn-primary" id="mainLoginBtn">Войти</button>
+        </form>
+        
+        <button id="holdBtn" class="btn-primary" style="display: none; margin-top: 15px; background: var(--green);">🔓 Разблокировать код</button>
+      </div>
+
+      <div id="realPassStep" style="display: none;">
+        <h2>👑 Доступ разрешен</h2>
+        <p class="modal-sub">Введите настоящий код администратора</p>
+        <form onsubmit="event.preventDefault(); forceAdminLogin();">
+          <input type="password" id="adminPass" placeholder="Код" required>
+          <div id="errorMsgReal" style="color: var(--red); font-size: 14px; margin-top: 10px; display: none; text-align: center;">Неверный код</div>
+          <button type="button" class="btn-primary" onclick="forceAdminLogin()">Подтвердить</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    let db = { downloads: [], currentFile: null, currentTheme: 'default' };
+    let currentUser = null;
+
+    const featureDetails = {
+      feat1: { title: 'Сквозное шифрование', desc: 'Мы используем передовой протокол шифрования End-to-End. Это значит, что ни мы, ни кто-либо другой не может прочитать твои сообщения. Ключи хранятся только на твоем устройстве и на устройстве собеседника.', icon: '🔒' },
+      feat2: { title: 'Молниеносная скорость', desc: 'Наши сервера расположены по всему миру. Сообщения и файлы любого размера доставляются за доли секунды, даже если у тебя слабый интернет. Мы оптимизировали каждый байт данных.', icon: '⚡' },
+      feat3: { title: 'Твой уникальный стиль', desc: 'Bananasap — это не просто мессенджер. Это твое личное пространство. Настраивай темы, создавай свои стикеры, меняй звуки уведомлений и делай общение максимально комфортным.', icon: '🎨' }
+    };
+
+    const themeConfigs = {
+      default: { icon: '🍌', accessory: '', name: 'Bananasap', badge: 'Последняя версия доступна', title: 'Общайся <span class="accent">свободно</span><br>с Bananasap', subtitle: 'Быстрый, безопасный и по-настоящему бесплатный мессенджер. Без рекламы, без слежки.', feat1: '🔒', feat1t: 'Сквозное шифрование', feat2: '⚡', feat2t: 'Молниеносно', feat3: '🎨', feat3t: 'Твой стиль', particles: ['🍌', '🍌', '🍌'], anim: 'float-snow' },
+      newyear: { icon: '❄️', accessory: '🎅', name: 'Bananasap', badge: 'С Новым Годом!', title: 'С <span class="accent">Новым Годом</span><br>от Bananasap', subtitle: 'Дари тепло близким. Самый быстрый и безопасный мессенджер в новогоднюю ночь.', feat1: '🎁', feat1t: 'Секретные чаты', feat2: '🎄', feat2t: 'Праздничное настроение', feat3: '❄️', feat3t: 'Зимние стикеры', particles: ['❄️', '❄️', '❄️', '🎄'], anim: 'float-snow' },
+      halloween: { icon: '🎃', accessory: '🕸️', name: 'Bananasap', badge: 'Осторожно, Хэллоуин!', title: 'Общайся <span class="accent">жутко</span><br>с Bananasap', subtitle: 'Самый страшный (и быстрый) мессенджер. Отправляй тыквы и пугай друзей.', feat1: '👻', feat1t: 'Призрачные чаты', feat2: '🦇', feat2t: 'Летучая скорость', feat3: '🍬', feat3t: 'Стикеры-конфеты', particles: ['🎃', '👻', '🦇'], anim: 'float-snow' },
+      birthday: { icon: '🎈', accessory: '🥳', name: 'Bananasap', badge: 'С Днём Рождения Bananasap!', title: 'Празднуем <span class="accent">День Рождения</span><br>Bananasap', subtitle: 'Нам уже есть чем гордиться! Собирай друзей, дари подарки и общайся в лучшем мессенджере.', feat1: '🎁', feat1t: 'Дари подарки', feat2: '🎉', feat2t: 'Взрывные эмоции', feat3: '🎂', feat3t: 'Тортики и стикеры', particles: ['🎈', '🎉', '🎂', '✨'], anim: 'float-up' }
+    };
+
+    function openFeatureModal(featId, event) {
+      if(event) event.stopPropagation();
+      const data = featureDetails[featId];
+      document.getElementById('fmIcon').innerText = data.icon;
+      document.getElementById('fmTitle').innerText = data.title;
+      document.getElementById('fmText').innerText = data.desc;
+      document.getElementById('featureModal').classList.add('active');
+    }
+
+    function closeFeatureModal() { document.getElementById('featureModal').classList.remove('active'); }
+    document.getElementById('featureModal').addEventListener('click', function(e) { if(e.target === this) closeFeatureModal(); });
+
+    function setTheme(themeName) {
+      db.currentTheme = themeName;
+      applyTheme();
+      renderAdmin();
+    }
+
+    function applyTheme() {
+      const theme = db.currentTheme || 'default';
+      const config = themeConfigs[theme];
+
+      document.body.className = `theme-${theme}`;
+
+      document.getElementById('logoIcon').innerHTML = `${config.icon} <div class="logo-accessory" id="logoAccessory" style="${config.accessory ? '' : 'display:none;'}">${config.accessory}</div>`;
+      document.getElementById('logoText').innerText = config.name;
+      document.getElementById('badgeText').innerText = config.badge;
+      document.getElementById('mainTitle').innerHTML = config.title;
+      document.getElementById('mainSubtitle').innerText = config.subtitle;
+      
+      document.getElementById('feat1Icon').innerText = config.feat1;
+      document.getElementById('feat1Title').innerText = config.feat1t;
+      document.getElementById('feat2Icon').innerText = config.feat2;
+      document.getElementById('feat2Title').innerText = config.feat2t;
+      document.getElementById('feat3Icon').innerText = config.feat3;
+      document.getElementById('feat3Title').innerText = config.feat3t;
+
+      const marquee = document.getElementById('marqueeText');
+      const word = theme === 'default' ? 'BANANASAP' : (theme === 'newyear' ? 'С НОВЫМ ГОДОМ' : theme === 'halloween' ? 'ХЭЛЛОУИН' : 'С ДНЁМ РОЖДЕНИЯ');
+      const textBlock = `<span class="highlight">${word}</span> <span>•</span> <span>БЕЗ РЕКЛАМЫ</span> <span>•</span> <span>БЕЗ СЛЕЖКИ</span> <span>•</span> <span class="highlight">${word}</span> <span>•</span> <span>МОЛНИЕНОСНО</span> <span>•</span> <span>ТВОЙ СТИЛЬ</span> <span>•</span>`;
+      marquee.innerHTML = textBlock + textBlock; 
+
+      const container = document.getElementById('particles-container');
+      container.innerHTML = '';
+      for(let i=0; i<12; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.innerText = config.particles[Math.floor(Math.random() * config.particles.length)];
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.top = Math.random() * 100 + 'vh';
+        p.style.fontSize = (Math.random() * 20 + 16) + 'px';
+        p.style.animationDelay = (Math.random() * 5) + 's';
+        p.style.animationName = config.anim;
+        container.appendChild(p);
+      }
+    }
+
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left; const y = e.clientY - rect.top;
+        const rotateX = ((y - rect.height/2) / (rect.height/2)) * -10;
+        const rotateY = ((x - rect.width/2) / (rect.width/2)) * 10;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale(1)`; });
+      card.addEventListener('touchmove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.touches[0].clientX - rect.left; const y = e.touches[0].clientY - rect.top;
+        const rotateX = ((y - rect.height/2) / (rect.height/2)) * -10;
+        const rotateY = ((x - rect.width/2) / (rect.width/2)) * 10;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+      }, { passive: true });
+      card.addEventListener('touchend', () => { card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale(1)`; });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    function switchView(view) {
+      document.getElementById('view-home').style.display = view === 'home' ? 'block' : 'none';
+      document.getElementById('view-admin').style.display = view === 'admin' ? 'block' : 'none';
+      if (view === 'admin') renderAdmin();
+    }
+
+    // ==========================================
+    // СЕКРЕТНЫЙ ВХОД (ЗАЖАТЬ + ТРЯСКА)
+    // ==========================================
+    let isPressingLogo = false;
+    let pressTimer;
+    let lastX = null, lastY = null, lastZ = null;
+    const SHAKE_THRESHOLD = 15;
+
+    const secretLogo = document.getElementById('secretLogo');
+    const adminModal = document.getElementById('adminModal');
+
+    function openAdminLogin() {
+      adminModal.classList.add('active');
+      resetAdminLogic();
+    }
+
+    function closeAdminModal() { 
+      adminModal.classList.remove('active'); 
+      resetAdminLogic();
+    }
+
+    secretLogo.addEventListener('touchstart', (e) => {
+      isPressingLogo = true;
+      pressTimer = setTimeout(() => {
+        if (isPressingLogo) { openAdminLogin(); isPressingLogo = false; }
+      }, 5000);
+    }, { passive: true });
+
+    secretLogo.addEventListener('mousedown', (e) => { isPressingLogo = true; });
+    secretLogo.addEventListener('touchend', () => { isPressingLogo = false; clearTimeout(pressTimer); });
+    secretLogo.addEventListener('mouseup', () => { isPressingLogo = false; });
+
+    window.addEventListener('devicemotion', (event) => {
+      if (!isPressingLogo) return;
+      const acc = event.accelerationIncludingGravity;
+      if (!acc) return;
+
+      if (lastX !== null) {
+        const deltaX = Math.abs(acc.x - lastX);
+        const deltaY = Math.abs(acc.y - lastY);
+        const deltaZ = Math.abs(acc.z - lastZ);
+
+        if ((deltaX > SHAKE_THRESHOLD && deltaY > SHAKE_THRESHOLD) || deltaZ > SHAKE_THRESHOLD) {
+          openAdminLogin();
+          isPressingLogo = false;
+          clearTimeout(pressTimer);
+        }
+      }
+      lastX = acc.x; lastY = acc.y; lastZ = acc.z;
+    });
+
+    // ==========================================
+    // МЕХАНИКА СЕКРЕТОВ В ОКНЕ ВВОДА
+    // ==========================================
+    let tapCount = 0;
+    let zoneVisible = false;
+    let holdTimer;
+
+    function unlockSecretZone() {
+      if (zoneVisible) return;
+      const lock = document.getElementById('secretLock');
+      lock.classList.add('unlocked');
+      lock.innerText = '🔓';
+      
+      zoneVisible = true;
+      document.getElementById('adminSubtitle').innerText = "Секретная зона активна";
+    }
+
+    function tapInvisible() {
+      if (!zoneVisible || tapCount >= 5) return;
+      tapCount++;
+      
+      if (tapCount === 5) {
+        document.getElementById('adminSubtitle').innerHTML = "Зона активирована!";
+        document.getElementById('holdBtn').style.display = 'block';
+      }
+    }
+
+    const holdBtn = document.getElementById('holdBtn');
+    
+    function startHold() {
+      if (tapCount === 5) {
+        holdBtn.style.background = 'var(--accent)';
+        holdBtn.innerText = 'Держи...';
+        holdTimer = setTimeout(() => {
+          document.getElementById('fakePassStep').style.display = 'none';
+          document.getElementById('realPassStep').style.display = 'block';
+          resetAdminLogic();
+        }, 2000); 
+      }
+    }
+
+    function cancelHold() {
+      if (tapCount === 5) {
+        clearTimeout(holdTimer);
+        holdBtn.style.background = 'var(--green)';
+        holdBtn.innerText = '🔓 Разблокировать код';
+      }
+    }
+
+    holdBtn.addEventListener('touchstart', (e) => { e.preventDefault(); startHold(); });
+    holdBtn.addEventListener('touchend', cancelHold);
+    holdBtn.addEventListener('mousedown', startHold);
+    holdBtn.addEventListener('mouseup', cancelHold);
+    holdBtn.addEventListener('mouseleave', cancelHold);
+
+    function resetAdminLogic() {
+      tapCount = 0;
+      zoneVisible = false;
+      clearTimeout(holdTimer);
+      
+      const lock = document.getElementById('secretLock');
+      lock.classList.remove('unlocked');
+      lock.innerText = '🔐';
+      
+      document.getElementById('fakePassInput').value = '';
+      document.getElementById('adminSubtitle').innerText = "Введи пароль администратора";
+      
+      const btn = document.getElementById('holdBtn');
+      btn.style.display = 'none';
+      btn.style.background = 'var(--green)';
+      btn.innerText = '🔓 Разблокировать код';
+      
+      document.getElementById('fakePassStep').style.display = 'block';
+      document.getElementById('realPassStep').style.display = 'none';
+      
+      document.getElementById('errorMsg').style.display = 'none';
+      document.getElementById('errorMsgReal').style.display = 'none';
+    }
+
+    document.getElementById('secretLock').addEventListener('dblclick', unlockSecretZone); 
+    document.getElementById('secretLock').addEventListener('touchstart', (e) => {
+      let startY = e.touches[0].clientY;
+      const handleMove = (ev) => {
+        let deltaY = ev.touches[0].clientY - startY;
+        if (deltaY > 30) { 
+          unlockSecretZone();
+          document.removeEventListener('touchmove', handleMove);
+        }
+      };
+      document.addEventListener('touchmove', handleMove, { passive: true });
+      document.getElementById('secretLock').addEventListener('touchend', () => {
+        document.removeEventListener('touchmove', handleMove);
+      }, { once: true });
+    });
+
+    // ==========================================
+    // ПРОВЕРКА ПАРОЛЕЙ (ФИНАЛЬНАЯ)
+    // ==========================================
+    function checkFakePass(e) {
+      e.preventDefault();
+      document.getElementById('errorMsg').style.display = 'block';
+    }
+
+    // Вот она, спасительная функция!
+    function forceAdminLogin() {
+      const pass = document.getElementById('adminPass').value;
+      if (pass === '222') {
+        // Закрываем модалку
+        document.getElementById('adminModal').classList.remove('active');
+        // Открываем админку
+        switchView('admin');
+        resetAdminLogic(); // сбрасываем все состояния
+      } else {
+        document.getElementById('errorMsgReal').style.display = 'block';
+      }
+    }
+
+    // ==========================================
+
+    function handleDownload() {
+      if (currentUser) doFakeDownload();
+      else { document.getElementById('modal').classList.add('active'); }
+    }
+
+    function closeModal() { document.getElementById('modal').classList.remove('active'); }
+
+    function handleAuth(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      if (!email) return;
+      currentUser = { email };
+      document.getElementById('userBox').innerHTML = `<span class="user-badge">👤 ${currentUser.email}</span>`;
+      closeModal(); 
+      doFakeDownload();
+    }
+
+    function doFakeDownload() {
+      if (!db.currentFile) return alert('Админ еще не загрузил файл в админке!');
+      db.downloads.push({ email: currentUser.email, time: new Date().toISOString() });
+      if(document.getElementById('view-admin').style.display === 'block') renderAdmin();
+      alert('Демо: Файл "' + db.currentFile + '" начал скачиваться!');
+    }
+
+    function fakeUpload(input) {
+      if (input.files && input.files[0]) {
+        db.currentFile = input.files[0].name;
+        renderAdmin();
+        alert('Файл успешно "загружен": ' + db.currentFile);
+      }
+    }
+
+    function renderAdmin() {
+      document.getElementById('adminTotalDownloads').innerText = db.downloads.length;
+      document.getElementById('adminCurrentFile').innerText = db.currentFile || 'Не загружен';
+      
+      const tbody = document.getElementById('adminDownloadsTable');
+      tbody.innerHTML = db.downloads.slice().reverse().map(d => `
+        <tr><td>${d.email}</td><td>${new Date(d.time).toLocaleString('ru-RU')}</td></tr>
+      `).join('') || '<tr><td colspan="2" style="text-align:center; color:#666;">Пока никто не скачивал</td></tr>';
+
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.theme === (db.currentTheme || 'default'));
+      });
+    }
+
+    applyTheme();
+  </script>
+</body>
+</html>
